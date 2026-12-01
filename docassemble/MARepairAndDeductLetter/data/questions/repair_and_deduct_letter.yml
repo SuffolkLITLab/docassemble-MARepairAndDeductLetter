@@ -62,8 +62,7 @@ buttons:
 id: check notice
 question: What happened after the inspection?
 subquestion: The local health inspector put in writing that the problem could harm your health or safety.
-  The owner or their agent got written notice. Within 5 days they did not start all needed repairs or
-  sign a contract for them. They did not finish most of the work within 14 days. No one set a shorter
+  The owner or their agent got written notice. Count from the day they got that notice. In 5 days they did not start all needed work or sign a written contract with someone else to do it. In 14 days they still had not done most of the work. No one set a shorter
   deadline.
 fields:
 - Are all these statements true?: notice_fits
@@ -81,7 +80,7 @@ fields:
 id: amounts
 question: How much did you spend?
 subquestion: |-
-  Count back 12 months from the repair. If you lived there less than a year, start on the day you moved in. Look at the highest rent for one month during that time. Include any repair costs you already took out of rent during that time. Use 0 if you spent nothing on a line.
+  Count back 12 months from the repair. If you lived there less than a year, start on the day you moved in. Look at the highest rent for one month during that time. For costs you took out before, count back one year from the rent payment you plan to reduce. Use 0 if you spent nothing on a line.
 fields:
 - Materials you paid for: materials
   datatype: currency
@@ -92,7 +91,7 @@ fields:
 - Highest monthly rent during the period: high_rent
   datatype: currency
   min: 0.01
-- Repair costs you already took out of rent during that period: prior_deductions
+- Repair costs you took out in the year up to that rent payment: prior_deductions
   datatype: currency
   min: 0
 ---
@@ -162,14 +161,15 @@ attachment:
   name: Repair and deduct letter
   filename: repair-and-deduct-letter
   variable name: filled_form
+  tagged pdf: True
   docx template file: repair_and_deduct_letter.docx
 ---
 id: download
 event: form_download
 question: Download your form
 subquestion: |-
-  [Download the PDF](${ filled_form.pdf.url_for() }).
+  [Download the PDF](${ filled_form.pdf.url_for() }) or [open the Word file](${ filled_form.docx.url_for() }).
 
-  Print and sign the letter. Add copies of your bills. Give it to your landlord and keep a copy and proof of when you sent it. Ask a housing lawyer before you take money out of rent if you are unsure how much the law allows.
+  Print and sign the letter. Add copies of your bills. Give it to your landlord and keep a copy and proof of when you sent it. If you take costs out over several rent payments, check the limit each time. [Read about repair and deduct on MassLegalHelp](https://www.masslegalhelp.org/housing-apartments-shelter/repairs-bad-conditions/options-if-your-landlord-refuses-make-repairs).
 
   You can use the Back button to change an answer.
