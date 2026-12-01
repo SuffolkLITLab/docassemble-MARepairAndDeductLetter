@@ -42,7 +42,7 @@ def find_package_data(where='.', package='', exclude=standard_exclude, exclude_d
                 out.setdefault(package, []).append(prefix+name)
     return out
 
-setup(name='docassemble.RepairDeductLetter',
+setup(name='docassemble.MARepairAndDeductLetter',
       version='0.0.2',
       description='Make a letter about repairs you paid for in your rental home. List what you spent and how much you plan to take out of rent.',
       long_description=open('README.md', encoding='utf-8').read(),
@@ -50,10 +50,10 @@ setup(name='docassemble.RepairDeductLetter',
       author='',
       author_email='obouche@suffolk.edu',
       license='The MIT License (MIT)',
-      url='https://github.com/SuffolkLITLab/docassemble-RepairDeductLetter',
+      url='https://github.com/SuffolkLITLab/docassemble-MARepairAndDeductLetter',
       packages=find_namespace_packages(),
       install_requires=[],
       zip_safe=False,
-      package_data=find_package_data(where='docassemble/RepairDeductLetter/', package='docassemble.RepairDeductLetter'),
+      package_data=find_package_data(where='docassemble/MARepairAndDeductLetter/', package='docassemble.MARepairAndDeductLetter'),
      )
 

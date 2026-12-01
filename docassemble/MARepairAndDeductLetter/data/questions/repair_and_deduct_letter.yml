@@ -160,9 +160,9 @@ continue button field: review_complete
 ---
 attachment:
   name: Repair and deduct letter
-  filename: repair_deduction
+  filename: repair-and-deduct-letter
   variable name: filled_form
-  docx template file: repair_deduction.docx
+  docx template file: repair_and_deduct_letter.docx
 ---
 id: download
 event: form_download
