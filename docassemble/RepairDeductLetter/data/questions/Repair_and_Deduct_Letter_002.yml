@@ -38,9 +38,6 @@ code: |-
     form_exit
   if round(materials + labor, 2) <= 0 or round(materials + labor + prior_deductions, 2) > round(high_rent * 4, 2):
     amount_exit
-  notice_fits
-  repair_fits
-  materials
   inspection_date
   sender_name
   owner_name
@@ -83,8 +80,8 @@ fields:
 ---
 id: amounts
 question: How much did you spend?
-subquestion: Use the 12 months before the repair. If you lived there less than a year, use the time
-  you lived there. Use 0 if you spent nothing on a line.
+subquestion: |-
+  Count back 12 months from the repair. If you lived there less than a year, start on the day you moved in. Look at the highest rent for one month during that time. Include any repair costs you already took out of rent during that time. Use 0 if you spent nothing on a line.
 fields:
 - Materials you paid for: materials
   datatype: currency
@@ -143,16 +140,16 @@ review:
 - Edit: repair_fits
   button: Repairs fit this letter · ${ yesno(repair_fits) }
 - Edit: materials
-  button: 'Materials: ${ currency(materials) }
+  button: |
+    Materials · ${ currency(materials) }
 
+    Labor · ${ currency(labor) }
 
-    Labor: ${ currency(labor) }
+    Rent for one month · ${ currency(high_rent) }
 
+    Costs you took out before · ${ currency(prior_deductions) }
 
-    Highest rent: ${ currency(high_rent) }
-
-
-    Costs taken out before: ${ currency(prior_deductions) }'
+    Amount in this letter · ${ currency(materials + labor) }
 - Edit: inspection_date
   button: Inspection · ${ inspection_date } · ${ violations }
 - Edit: sender_name
